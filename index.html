@@ -1,0 +1,288 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>The Inclusion Portal</title>
+
+  <!-- Site styles -->
+  <link rel="stylesheet" href="assets/portal.css">
+  <!-- Brand font -->
+  <link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@400;600;700&display=swap" rel="stylesheet">
+  <!-- Icons -->
+  <script defer src="https://unpkg.com/lucide@latest"></script>
+
+  <!-- Index-only responsive fixes (keeps app-wide CSS untouched) -->
+  <style>
+    /* layout helpers */
+    .nav{ display:flex; gap:10px; align-items:center }
+    .hero .cta{ display:flex; gap:10px; flex-wrap:wrap; margin-top:12px }
+    .trust{ display:flex; gap:8px; flex-wrap:wrap; margin-top:10px }
+    .section{ margin-top: clamp(16px, 4vw, 28px); }
+    .section .head{ display:flex; align-items:end; justify-content:space-between; gap:10px; margin-bottom:10px }
+    .grid3{ display:grid; grid-template-columns:repeat(3,1fr); gap:12px }
+    .panel{ display:grid; grid-template-columns:1.05fr .95fr; gap:14px; align-items:center }
+
+    /* Feature cards: text + mock */
+    .feature{ display:flex; gap:12px; align-items:center }
+    .feature .copy{ flex:1; min-width:0 }
+    .feature .mini{ flex:0 0 auto; display:flex; align-items:center; justify-content:center }
+
+    /* Stack features on small screens to avoid overlap */
+    @media (max-width: 600px){
+      .grid3{ grid-template-columns:1fr }
+      .feature{ flex-direction:column; align-items:stretch }
+      .feature .copy{ width:100% }
+      .feature .mini{ width:100%; justify-content:center; margin-top:10px }
+    }
+
+    /* Panels stack on tablet/phone */
+    @media (max-width: 920px){
+      .panel{ grid-template-columns:1fr }
+    }
+
+    /* CTA buttons expand on very small screens */
+    @media (max-width: 420px){
+      .hero .cta .btn{ width:100%; justify-content:center }
+    }
+
+    /* -------- cartoon mini mocks (ONLY in “Why schools pick this”) -------- */
+    .mock-wrap{ width:100%; max-width:240px; margin:0 auto }
+    .mock{
+      width:220px; height:150px; /* fixed canvas for consistent look */
+      position:relative; border:2px solid #000; border-radius:14px; background:#fff;
+      box-shadow:4px 4px 0 #0001; overflow:hidden;
+      margin:0 auto;
+    }
+    .mock .bar{ height:22px; background:var(--brand-yellow, #fde68a); border-bottom:2px solid #000; display:flex; gap:6px; align-items:center; padding:0 8px }
+    .mock .dot{ width:8px; height:8px; border-radius:999px; background:#111 }
+    .mock .body{ padding:8px }
+    .mock .line{ height:12px; margin:6px 0; background:var(--line, #e5e7eb); border-radius:6px }
+    .mock .line.alt{ background:var(--brand-teal, #a7f3d0) }
+    .mock .chip{ display:inline-block; background:var(--brand-pink, #fbcfe8); border:2px solid #000; border-radius:999px; padding:2px 6px; font-size:11px; margin:4px 4px 0 0; white-space:nowrap }
+    .mock .table{ display:grid; grid-template-columns: 1.2fr .8fr; gap:6px; margin-top:4px }
+    .mock .cell{ height:14px; background:#fff; border:2px solid #000; border-radius:6px }
+    .mock .side{ position:absolute; right:6px; top:30px; width:66px }
+    .mock .side .cell{ height:10px; margin-bottom:6px; background:#f8fafc }
+
+    /* Light animations (respect reduced motion) */
+    @keyframes chipShine { 0%{transform:translateX(-10%);opacity:0}10%{opacity:.35}50%{transform:translateX(110%);opacity:.25}100%{transform:translateX(120%);opacity:0} }
+    @keyframes glow { 0%,100%{ box-shadow:none } 50%{ box-shadow:0 0 0 3px rgba(253,230,138,.45) } }
+    @keyframes shimmer { 0%{ background-position:-120px 0 } 100%{ background-position:120px 0 } }
+    .mock.anim .chip{ position:relative; overflow:hidden }
+    .mock.anim .chip::after{
+      content:""; position:absolute; top:0; left:0; bottom:0; width:24px;
+      background:linear-gradient(90deg, transparent, rgba(255,255,255,.8), transparent);
+      filter: blur(2px);
+      animation: chipShine 2.8s ease-in-out infinite;
+    }
+    .mock.anim .line.alt{ animation: glow 3.2s ease-in-out infinite }
+    .mock.anim .table .cell{
+      background: linear-gradient(90deg, #fff 0%, #f6f6f6 40%, #fff 80%);
+      background-size: 240px 100%;
+      animation: shimmer 4s linear infinite;
+    }
+    @media (prefers-reduced-motion: reduce){
+      .mock.anim .chip::after, .mock.anim .line.alt, .mock.anim .table .cell { animation:none }
+    }
+
+    /* -------- Workflow arrows (text-only section) -------- */
+    .wf{ display:grid; grid-template-columns: 1fr auto 1fr auto 1fr; gap:12px; align-items:center }
+    .wf .stage{ background:#fff; border:2px solid #000; border-radius:14px; padding:12px; box-shadow:4px 4px 0 #0001 }
+    .wf .stage h3{ margin:0 0 6px }
+    .wf .stage .btn{ margin-top:8px }
+    .wf .arrow{ width:56px; height:28px; display:flex; align-items:center; justify-content:center }
+    .wf .arrow svg{ width:100%; height:100% }
+    .wf svg path{ fill:none; stroke:#111; stroke-width:3; stroke-linecap:round; stroke-linejoin:round; stroke-dasharray: 70; stroke-dashoffset: 70; animation: draw 2.4s ease-in-out infinite }
+    @keyframes draw{ to { stroke-dashoffset: 0 } }
+    @media (prefers-reduced-motion: reduce){ .wf svg path{ animation:none } }
+    @media (max-width: 920px){
+      .wf{ grid-template-columns: 1fr; }
+      .wf .arrow{ transform: rotate(90deg); margin: -2px auto; }
+    }
+  </style>
+</head>
+<body>
+<header class="header">
+  <div class="wrap inner">
+    <div class="brand">
+      <img src="assets/logo.svg" class="brand__logo" alt="logo">
+      <span>The Inclusion Portal</span>
+    </div>
+    <div class="spacer"></div>
+    <nav class="nav">
+      <a class="btn btn--secondary" href="#workflow"><i data-lucide="workflow"></i> Workflow</a>
+      <a class="btn btn--primary" href="login.html"><i data-lucide="log-in"></i> Login</a>
+    </nav>
+  </div>
+</header>
+
+<main class="wrap">
+  <!-- Hero -->
+  <section class="hero banner-rain">
+    <h1>Inclusive education, simplified</h1>
+    <p class="lead">Leaders keep student files tidy. Teachers log support in two clicks. Principals get clarity — fast exports, no fluff.</p>
+    <div class="cta">
+      <a class="btn btn--primary" href="login.html"><i data-lucide="log-in"></i> Get started</a>
+      <a class="btn btn--secondary" href="#workflow"><i data-lucide="workflow"></i> See workflow</a>
+    </div>
+    <div class="trust">
+      <span class="badge">NCCD aligned</span>
+      <span class="badge">Minimal admin</span>
+      <span class="badge">For schools</span>
+    </div>
+  </section>
+
+  <!-- Why schools pick this (with cartoon mocks, now mobile-safe) -->
+  <section class="section">
+    <div class="head"><h2>Why schools pick this</h2></div>
+    <div class="grid3">
+      <!-- 1. Fast logs (Teacher) -->
+      <div class="card feature">
+        <div class="copy">
+          <h3>Fast logs</h3>
+          <p>Teachers log supports with two dropdowns: barrier &amp; adjustment.</p>
+        </div>
+        <div class="mini">
+          <div class="mock-wrap">
+            <div class="mock anim">
+              <div class="bar"><span class="dot"></span><span class="dot"></span><span class="dot"></span></div>
+              <div class="body">
+                <div class="line"></div>
+                <div class="line alt"></div>
+                <div class="chip">Barrier</div><div class="chip">Adjustment</div>
+                <div class="line"></div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- 2. NCCD ready (Leader) -->
+      <div class="card feature">
+        <div class="copy">
+          <h3>NCCD ready</h3>
+          <p>Leaders set barriers, adjustments, evidence &amp; review dates.</p>
+        </div>
+        <div class="mini">
+          <div class="mock-wrap">
+            <div class="mock anim">
+              <div class="bar"><span class="dot"></span><span class="dot"></span><span class="dot"></span></div>
+              <div class="body">
+                <div class="line"></div>
+                <div class="table">
+                  <div class="cell"></div><div class="cell"></div>
+                  <div class="cell"></div><div class="cell"></div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- 3. Security (Principal/IT) -->
+      <div class="card feature">
+        <div class="copy">
+          <h3>Secure</h3>
+          <p>School-scoped access rules, no public sign-ups, Firebase Auth.</p>
+        </div>
+        <div class="mini">
+          <div class="mock-wrap">
+            <div class="mock anim">
+              <div class="bar"><span class="dot"></span><span class="dot"></span><span class="dot"></span></div>
+              <div class="body">
+                <div class="line"></div>
+                <div class="chip">School-scoped</div>
+                <div class="chip">Least-privilege</div>
+              </div>
+              <div class="side">
+                <div class="cell"></div><div class="cell"></div><div class="cell"></div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Workflow (text-only + animated arrows) -->
+  <section id="workflow" class="section">
+    <div class="head"><h2>Workflow that matches your school</h2></div>
+    <div class="wf">
+      <div class="stage">
+        <h3>Principal</h3>
+        <p class="small">Set school scope &amp; create users (teacher, leader, principal).</p>
+        <a class="btn btn--secondary" href="principal.html"><i data-lucide="settings"></i> Principal view</a>
+      </div>
+
+      <div class="arrow">
+        <svg viewBox="0 0 60 24" aria-hidden="true">
+          <path d="M2 12 H48 M48 12 L40 5 M48 12 L40 19"></path>
+        </svg>
+      </div>
+
+      <div class="stage">
+        <h3>Leaders</h3>
+        <p class="small">Add students; set barriers &amp; adjustments; record NCCD details.</p>
+        <a class="btn btn--secondary" href="leader.html"><i data-lucide="clipboard-list"></i> Leader view</a>
+      </div>
+
+      <div class="arrow">
+        <svg viewBox="0 0 60 24" aria-hidden="true">
+          <path d="M2 12 H48 M48 12 L40 5 M48 12 L40 19"></path>
+        </svg>
+      </div>
+
+      <div class="stage">
+        <h3>Teachers</h3>
+        <p class="small">Log supports: pick barrier &amp; adjustment, add minutes &amp; notes.</p>
+        <a class="btn btn--primary" href="teacher.html"><i data-lucide="pencil"></i> Teacher view</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- NCCD / Census -->
+  <section id="nccd" class="section">
+    <div class="head"><h2>NCCD &amp; census time: export-ready</h2></div>
+    <div class="panel card">
+      <div class="copy">
+        <p><b>Leaders</b> verify levels, categories, evidence, review dates.</p>
+        <p><b>Principal</b> opens the NCCD tab for summary counts &amp; details.</p>
+        <p><b>Export</b> per-student PDFs and a school-wide CSV in one click.</p>
+        <div class="cta" style="margin-top:8px">
+          <a class="btn btn--primary" href="login.html"><i data-lucide="file-down"></i> Generate exports</a>
+        </div>
+      </div>
+      <div></div>
+    </div>
+  </section>
+
+  <!-- Security -->
+  <section id="security" class="section">
+    <div class="head"><h2>Security &amp; access</h2></div>
+    <div class="panel card">
+      <div class="copy">
+        <ul>
+          <li>School-scoped Firestore rules</li>
+          <li>Least-privilege roles</li>
+          <li>Exports generated client-side</li>
+        </ul>
+      </div>
+      <div></div>
+    </div>
+  </section>
+</main>
+
+<footer class="footer wrap">
+  <div class="card centered">
+    <div class="footer-cta">
+      <a class="btn btn--primary" href="login.html"><i data-lucide="log-in"></i> Get started</a>
+    </div>
+  </div>
+</footer>
+
+<script>lucide.createIcons();</script>
+</body>
+</html>
+
+

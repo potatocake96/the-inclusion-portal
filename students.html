@@ -1,0 +1,39 @@
+<!doctype html><html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Students — The Inclusion Portal</title>
+<link rel="stylesheet" href="assets/portal.css">
+<script defer src="https://www.gstatic.com/firebasejs/8.10.1/firebase-app.js"></script>
+<script defer src="https://www.gstatic.com/firebasejs/8.10.1/firebase-auth.js"></script>
+<script defer src="https://www.gstatic.com/firebasejs/8.10.1/firebase-firestore.js"></script>
+<script defer src="https://unpkg.com/lucide@latest"></script>
+<script defer src="assets/firebase-init.js"></script>
+<script defer src="assets/ui.js"></script>
+<script defer src="assets/app.js"></script>
+<script defer src="assets/students.js"></script>
+</head><body>
+<header class="header"><div class="wrap inner">
+  <div class="brand"><img src="assets/logo.svg" class="brand__logo" alt="logo"><span>The Inclusion Portal</span></div>
+  <div class="spacer"></div><span id="whoami" class="muted small"></span>
+  <a class="btn" href="leader.html"><i data-lucide="chevron-left"></i> Back</a>
+</div></header>
+<main class="wrap">
+  <div class="card centered">
+    <div class="grid2">
+      <div><label>Search</label><input id="q" placeholder="Type a name…"></div>
+      <div><label>Year</label><input id="year" placeholder="e.g. 7"></div>
+    </div>
+  </div>
+  <div class="card centered" style="margin-top:12px">
+    <h3 style="margin:.2rem 0 8px"><i data-lucide="users"></i> Students</h3>
+    <div class="table-wrap">
+      <div class="table" style="--cols: 2fr .7fr .7fr 1.2fr">
+        <div class="t-head"><div>Name</div><div>Year</div><div>Class</div><div>Actions</div></div>
+        <div id="list"></div>
+      </div>
+    </div>
+  </div>
+</main>
+  <!-- PDF exports -->
+  <script src="https://cdn.jsdelivr.net/npm/jspdf@2.5.1/dist/jspdf.umd.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/jspdf-autotable@3.8.0/dist/jspdf.plugin.autotable.min.js"></script>
+</body></html>

@@ -1,0 +1,26 @@
+<!doctype html><html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Leader — The Inclusion Portal</title>
+<link rel="stylesheet" href="assets/portal.css">
+<script defer src="https://www.gstatic.com/firebasejs/8.10.1/firebase-app.js"></script>
+<script defer src="https://www.gstatic.com/firebasejs/8.10.1/firebase-auth.js"></script>
+<script defer src="https://www.gstatic.com/firebasejs/8.10.1/firebase-firestore.js"></script>
+<script defer src="https://unpkg.com/lucide@latest"></script>
+<script defer src="assets/firebase-init.js"></script>
+<script defer src="assets/ui.js"></script>
+<script defer src="assets/app.js"></script>
+<script defer src="assets/leader.js"></script>
+</head><body>
+<header class="header"><div class="wrap inner">
+  <div class="brand"><img src="assets/logo.svg" class="brand__logo" alt="logo"><span>The Inclusion Portal</span></div>
+  <div class="spacer"></div><span id="whoami" class="muted small"></span>
+  <button id="signOutBtn" class="btn btn--danger"><i data-lucide="log-out"></i> Sign out</button>
+</div></header>
+<main class="wrap">
+  <div id="leaderApp">Loading…</div>
+</main>
+<div class="toasts"></div>
+  <!-- PDF exports -->
+  <script src="https://cdn.jsdelivr.net/npm/jspdf@2.5.1/dist/jspdf.umd.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/jspdf-autotable@3.8.0/dist/jspdf.plugin.autotable.min.js"></script>
+</body></html>

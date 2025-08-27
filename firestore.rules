@@ -1,0 +1,41 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    function isSignedIn() { return request.auth != null; }
+    function userDoc() { return get(/databases/$(database)/documents/users/$(request.auth.uid)); }
+    function userSchool() { return isSignedIn() && userDoc().data.schoolId; }
+
+    match /users/{uid} {
+      allow read: if isSignedIn() && (request.auth.uid == uid || userDoc().data.role in ['leader','principal']);
+      allow write: if isSignedIn() && (
+        request.auth.uid == uid ||
+        (userDoc().data.role == 'principal' && request.resource.data.schoolId == userSchool())
+      );
+    }
+
+    match /schools/{schoolId} {
+      allow read: if isSignedIn() && schoolId == userSchool();
+      allow write: if isSignedIn() && userDoc().data.role == 'principal' && schoolId == userSchool();
+
+      match /students/{studentId} {
+        allow read: if isSignedIn() && schoolId == userSchool();
+        // Only leaders/principals create/update student docs (includes NCCD fields)
+        allow create, update, delete: if isSignedIn() &&
+          (userDoc().data.role in ['leader','principal']) &&
+          request.resource.data.schoolId == userSchool();
+      }
+
+      match /logs/{logId} {
+        allow read: if isSignedIn() && schoolId == userSchool();
+        allow create: if isSignedIn() &&
+          request.resource.data.schoolId == userSchool() &&
+          request.resource.data.userId == request.auth.uid;
+        allow update, delete: if isSignedIn() && (
+          (userDoc().data.role in ['leader','principal'] && schoolId == userSchool()) ||
+          (request.auth.uid == resource.data.userId)
+        );
+      }
+    }
+  }
+}

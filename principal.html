@@ -1,0 +1,94 @@
+<!doctype html><html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Principal — The Inclusion Portal</title>
+<link rel="stylesheet" href="assets/portal.css">
+<script defer src="https://www.gstatic.com/firebasejs/8.10.1/firebase-app.js"></script>
+<script defer src="https://www.gstatic.com/firebasejs/8.10.1/firebase-auth.js"></script>
+<script defer src="https://www.gstatic.com/firebasejs/8.10.1/firebase-firestore.js"></script>
+<script defer src="https://www.gstatic.com/firebasejs/8.10.1/firebase-functions.js"></script>
+<script defer src="https://unpkg.com/lucide@latest"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/jspdf@2.5.1/dist/jspdf.umd.min.js"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/jspdf-autotable@3.8.2/dist/jspdf.plugin.autotable.min.js"></script>
+<script defer src="assets/firebase-init.js"></script>
+<script defer src="assets/ui.js"></script>
+<script defer src="assets/app.js"></script>
+<script defer src="assets/principal.js"></script>
+</head><body>
+<header class="header">
+  <div class="wrap inner">
+    <div class="brand"><img src="assets/logo.svg" class="brand__logo" alt="logo"><span>The Inclusion Portal</span></div>
+    <div style="display:flex; gap:10px; align-items:center">
+      <span id="whoami" class="muted small"></span>
+      <button id="signOutBtn" class="btn btn--danger"><i data-lucide="log-out"></i> Sign out</button>
+    </div>
+  </div>
+</header>
+
+<main class="wrap centered">
+  <div class="card">
+    <nav class="tabbar" role="tablist" aria-label="Principal navigation">
+      <button class="tab" role="tab" id="tab-school" aria-controls="panel-school" aria-selected="true">School</button>
+      <button class="tab" role="tab" id="tab-users"  aria-controls="panel-users"  aria-selected="false">Users</button>
+      <button class="tab" role="tab" id="tab-nccd"   aria-controls="panel-nccd"   aria-selected="false">NCCD</button>
+    </nav>
+
+    <section id="panel-school" role="tabpanel" aria-labelledby="tab-school">
+      <h2 style="margin:.2rem 0 10px"><i data-lucide="shield-check"></i> School setup</h2>
+      <p class="small muted">Set your school ID once. This “namespaces” your students and logs.</p>
+      <div class="form-row">
+        <div><label>School ID</label><input id="schoolId" placeholder="e.g. ringwood"></div>
+        <div><label>Default invite role</label>
+          <select id="defaultRole"><option>teacher</option><option>leader</option><option>principal</option></select>
+        </div>
+      </div>
+      <div style="margin-top:12px; display:flex; justify-content:flex-end">
+        <button id="saveSchool" class="btn btn--primary"><i data-lucide="save"></i> Save</button>
+      </div>
+    </section>
+
+    <section id="panel-users" role="tabpanel" aria-labelledby="tab-users" hidden>
+      <h2 style="margin:.2rem 0 10px"><i data-lucide="users"></i> Create & manage users</h2>
+      <div class="form-row">
+        <div><label>Email</label><input id="uEmail" placeholder="name@school.vic.edu.au"></div>
+        <div><label>Role</label><select id="uRole"><option>teacher</option><option>leader</option><option>principal</option></select></div>
+      </div>
+      <div style="margin-top:12px; display:flex; gap:8px; justify-content:flex-end; flex-wrap:wrap">
+        <button id="inviteUser" class="btn btn--primary"><i data-lucide="user-plus"></i> Create user</button>
+        <button id="sendReset" class="btn"><i data-lucide="key-round"></i> Send reset</button>
+      </div>
+
+      <div class="card" style="margin-top:16px">
+        <h3 style="margin:.2rem 0 8px"><i data-lucide="list"></i> School users</h3>
+        <div class="table-wrap">
+          <div class="table" style="--cols: 1.6fr 1.2fr .6fr">
+            <div class="t-head"><div>Email</div><div>Role(s)</div><div>Actions</div></div>
+            <div id="userList"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="panel-nccd" role="tabpanel" aria-labelledby="tab-nccd" hidden>
+      <h2 style="margin:.2rem 0 10px"><i data-lucide="bar-chart-3"></i> NCCD — whole-school</h2>
+      <div id="nccdSummary" style="display:flex;gap:8px;flex-wrap:wrap"></div>
+      <div class="card" style="margin-top:12px">
+        <div style="display:flex;justify-content:space-between;align-items:center;gap:10px">
+          <h3 style="margin:.2rem 0 8px">Students</h3>
+          <div>
+            <button id="exportNccdCsv" class="btn"><i data-lucide="file-down"></i> Export CSV</button>
+            <button id="exportNccdPdf" class="btn"><i data-lucide="file-down"></i> Export PDF</button>
+          </div>
+        </div>
+        <div class="table-wrap">
+          <div class="table" style="--cols: 1.2fr .5fr .8fr 1fr 1fr .8fr">
+            <div class="t-head"><div>Name</div><div>Year</div><div>Class</div><div>Category</div><div>Level</div><div>Last reviewed</div></div>
+            <div id="nccdTable"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </div>
+</main>
+
+<div class="toasts"></div>
+</body></html>
